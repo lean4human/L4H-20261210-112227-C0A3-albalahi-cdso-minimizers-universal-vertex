@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112227-C0A3-albalahi-cdso-minimizers-universal-vertex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $d_G(v)$ be the degree of vertex $v$ and define the complementary diminished Sombor index by\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n\nProve or refute the following assertion. For every $n,\\ell\\in\\mathbb{N}$ with $\\ell\\ge 1$, if a connected $n$-vertex simple graph $G$ of cyclomatic number $\\ell$ minimizes $\\operatorname{CDSO}$ among all connected $n$-vertex simple graphs of cyclomatic number $\\ell$, then $G$ has a vertex adjacent to every other vertex.",
+          "title": "A universal vertex in complementary diminished Sombor minimizers (Albalahi et al., Conjecture 4.1)",
+          "value": "The conjecture asks whether fixing the order and cyclomatic number forces a universal vertex in every graph of minimum complementary diminished Sombor index."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，记 $d_G(v)$ 为顶点 $v$ 的度数。定义补减弱 Sombor 指数为\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n\n证明或否证下列断言。对任意满足 $\\ell\\ge 1$ 的自然数 $n$ 和 $\\ell$，若一个有 $n$ 个顶点、圈秩为 $\\ell$ 的连通简单图 $G$ 在这类图中取得 $\\operatorname{CDSO}$ 的最小值，则 $G$ 有一个与其他所有顶点都相邻的顶点。",
+          "title": "补减弱 Sombor 指数极小图的全邻顶点猜想（Albalahi 等，猜想 4.1）",
+          "value": "该猜想考察固定顶点数和圈秩后，补减弱 Sombor 指数的极小图是否必有一个与其余所有顶点相邻的顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abeer M. Albalahi",
+          "Shibsankar Das",
+          "Akbar Ali",
+          "Jayjit Barman",
+          "Amjad E. Hamza"
+        ],
+        "locator": "Section 4, Conjecture 4.1, CDSO-minimization branch, printed p. 115 (PDF p. 8). Section 1, printed p. 109 (PDF p. 2), the unscaled CDSO formula after (1) and the finite simple graph convention. Section 4, printed p. 115 (PDF p. 8), defines cyclomatic number by edge deletion.",
+        "path": "README.md",
+        "prior_credit": "The paper poses this branch of Conjecture 4.1. The cited TrureTuring declaration refutes it at order seven and cyclomatic number one by excluding a universal vertex in every CDSO minimizer of that class.",
+        "revision": "d2547fc8db710cd1536aace9abf71dc79484b3ce",
+        "sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680"
+      },
+      "state": "preparing",
+      "target_digest": "664b4b91bf0505d54f324c21af0ce864541dfeaeec6a57b1d2bc3a3f36a1e58a"
+    }
+  }
 }
