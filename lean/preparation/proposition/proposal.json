@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $d_G(v)$ be the degree of vertex $v$ and define the complementary diminished Sombor index by\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$",
+      "id": "cdso-definition",
+      "lean_fragment": "noncomputable def cdsoIndex {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  ∑ e ∈ G.edgeFinset, Sym2.lift ⟨\n    (fun u v => Real.sqrt ((G.degree u : ℝ)^2 + (G.degree v : ℝ)^2) /\n      max (G.degree u : ℝ) (G.degree v : ℝ)),\n    (fun u v => by dsimp; rw [add_comm, max_comm])⟩ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $n,\\ell\\in\\mathbb{N}$ with $\\ell\\ge 1$. Compare only finite connected simple graphs with $n$ vertices and cyclomatic number $\\ell$.",
+      "id": "finite-connected-fixed-class",
+      "lean_fragment": "∀ (n ℓ : ℕ), 1 ≤ ℓ → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → cdsoCyclomaticNumber G = ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cyclomatic number is the minimum number of edges that must be deleted to make the graph acyclic.",
+      "id": "cyclomatic-number",
+      "lean_fragment": "noncomputable def cdsoCyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ := by\n  classical\n  exact sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n    s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges s).IsAcyclic}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if a connected $n$-vertex simple graph $G$ of cyclomatic number $\\ell$ minimizes $\\operatorname{CDSO}$ among all connected $n$-vertex simple graphs of cyclomatic number $\\ell$",
+      "id": "cdso-minimality",
+      "lean_fragment": "(∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],\n      H.Connected → cdsoCyclomaticNumber H = ℓ → cdsoIndex G ≤ cdsoIndex H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $G$ has a vertex adjacent to every other vertex.",
+      "id": "universal-vertex",
+      "lean_fragment": "∃ v : Fin n, ∀ w : Fin n, w ≠ v → G.Adj v w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2547fc8db710cd1536aace9abf71dc79484b3ce",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the entire CDSO-minimization branch of Conjecture 4.1, for every natural order and positive cyclomatic number. It preserves the unscaled index and literal deletion-based cyclomatic number. The registered fixed TrureTuring result supplies a disproof of that exact branch.",
+      "credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman and Amjad E. Hamza posed the conjecture in Discrete Mathematics Letters 16 (2025), p. 115, Conjecture 4.1. DOI 10.47443/dml.2025.176. TrureTuring contributors subsequently supplied the cited Lean refutation at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Fixing order and a positive cyclomatic number restricts the connected graphs being compared. The authors ask whether this restriction forces a universal vertex at the minimum complementary diminished Sombor index, motivated by numerical tests on small graphs.",
+      "statement": "For a finite simple graph $G$, let $d_G(v)$ be the degree of vertex $v$ and define the complementary diminished Sombor index by\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n\nProve or refute the following assertion. For every $n,\\ell\\in\\mathbb{N}$ with $\\ell\\ge 1$, if a connected $n$-vertex simple graph $G$ of cyclomatic number $\\ell$ minimizes $\\operatorname{CDSO}$ among all connected $n$-vertex simple graphs of cyclomatic number $\\ell$, then $G$ has a vertex adjacent to every other vertex.",
+      "title": "A universal vertex in complementary diminished Sombor minimizers (Albalahi et al., Conjecture 4.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标完整形式化猜想 4.1 的 CDSO 极小化分支，对任意自然数阶及正圈秩量化，采用原文未乘常数的指数和删边圈秩定义。固定版本的 TrureTuring 声明给出该目标的否证。",
+      "credit": "Abeer M. Albalahi、Shibsankar Das、Akbar Ali、Jayjit Barman、Amjad E. Hamza 在 Discrete Mathematics Letters 16（2025）第 115 页猜想 4.1 提出原问题，DOI 10.47443/dml.2025.176。此后引用 TrureTuring 团队在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 Lean 否证。",
+      "motivation": "固定顶点数和正圈秩后，连通简单图的比较范围受到限制。原作者依据小阶图的数值测试，提出补减弱 Sombor 指数的每个极小图是否必有全邻顶点。",
+      "statement": "设 $G$ 为有限简单图，记 $d_G(v)$ 为顶点 $v$ 的度数。定义补减弱 Sombor 指数为\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n\n证明或否证下列断言。对任意满足 $\\ell\\ge 1$ 的自然数 $n$ 和 $\\ell$，若一个有 $n$ 个顶点、圈秩为 $\\ell$ 的连通简单图 $G$ 在这类图中取得 $\\operatorname{CDSO}$ 的最小值，则 $G$ 有一个与其他所有顶点都相邻的顶点。",
+      "title": "补减弱 Sombor 指数极小图的全邻顶点猜想（Albalahi 等，猜想 4.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112227-C0A3-albalahi-cdso-minimizers-universal-vertex",
+  "review_scope": {
+    "boundary_cases": "The target explicitly excludes ℓ = 0. Infeasible pairs of order and cyclomatic number admit no G satisfying the hypotheses. Edge denominators are positive for every actual edge. Ties are included and the universal vertex need not be adjacent to itself.",
+    "correspondence": {
+      "conclusion": "Every qualifying minimizer has some v adjacent to all distinct w. The target retains this positive assertion so the cited theorem supplies its negation.",
+      "correspondence": "The frozen Target statements and both decoded translations match the original CDSO branch. Labels Fin n are without loss under graph isomorphism, and decidable adjacency is available on finite vertex sets.",
+      "definitions": "cdsoIndex is the unscaled unordered-edge sum after equation (1) and cdsoCyclomaticNumber is the natural-number minimum over valid deletion subsets yielding acyclicity.",
+      "hypotheses": "Universal natural n and ℓ with 1 ≤ ℓ, connected simple G on Fin n, cyclomatic number ℓ, and weak minimality over all connected H in the same class.",
+      "reviewer": "site-review-axN-fKaRq_nhk-rGP6pZXegZpwUfSxQhtT6RkXhf9Uc",
+      "scope": "Only the CDSO-minimizing half of Conjecture 4.1 is registered. The other half, degree bounds in Conjecture 4.2, and extremal characterizations are separate questions.",
+      "source_statement": "Journal version of record, printed p. 115 (PDF p. 8), Section 4, Conjecture 4.1, text lines 534–535, selecting CDSO minimization. Definitions appear on printed p. 109 and p. 115."
+    },
+    "dependencies": "Frozen Target imports Mathlib SimpleGraph.Acyclic and Analysis.SpecialFunctions.Sqrt. The graph index and cyclomatic count are defined directly. The prior disproof uses the pinned TrureTuring declaration with definitionally matching claim.",
+    "domains": "All finite simple connected graphs of fixed order and fixed positive cyclomatic number. Real-valued index and natural deletion count. Fin n represents any finite vertex set of that cardinality.",
+    "nonvacuity": "At order three and cyclomatic number one the triangle is a feasible graph. Finite graph classes admit a minimum whenever nonempty. Registered upstream result uses a nonempty class of order seven and cyclomatic number one.",
+    "preparer": "site-publication-d2547fc8db710cd1536aace9abf71dc79484b3ce",
+    "reviewer": "site-review-axN-fKaRq_nhk-rGP6pZXegZpwUfSxQhtT6RkXhf9Uc",
+    "source_sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680",
+    "target_digest": "664b4b91bf0505d54f324c21af0ce864541dfeaeec6a57b1d2bc3a3f36a1e58a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abeer M. Albalahi",
+      "Shibsankar Das",
+      "Akbar Ali",
+      "Jayjit Barman",
+      "Amjad E. Hamza"
+    ],
+    "locator": "Section 4, Conjecture 4.1, CDSO-minimization branch, printed p. 115 (PDF p. 8). Section 1, printed p. 109 (PDF p. 2), the unscaled CDSO formula after (1) and the finite simple graph convention. Section 4, printed p. 115 (PDF p. 8), defines cyclomatic number by edge deletion.",
+    "path": "README.md",
+    "prior_credit": "The paper poses this branch of Conjecture 4.1. The cited TrureTuring declaration refutes it at order seven and cyclomatic number one by excluding a universal vertex in every CDSO minimizer of that class.",
+    "revision": "d2547fc8db710cd1536aace9abf71dc79484b3ce",
+    "sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680"
+  },
+  "source_digest": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680",
+  "sources": {
+    "README.md": {
+      "sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\n\nopen SimpleGraph\nopen scoped BigOperators\n\nnoncomputable def cdsoIndex {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  ∑ e ∈ G.edgeFinset, Sym2.lift ⟨\n    (fun u v => Real.sqrt ((G.degree u : ℝ)^2 + (G.degree v : ℝ)^2) /\n      max (G.degree u : ℝ) (G.degree v : ℝ)),\n    (fun u v => by dsimp; rw [add_comm, max_comm])⟩ e\n\nnoncomputable def cdsoCyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ := by\n  classical\n  exact sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n    s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges s).IsAcyclic}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 1 ≤ ℓ → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → cdsoCyclomaticNumber G = ℓ →\n    (∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],\n      H.Connected → cdsoCyclomaticNumber H = ℓ → cdsoIndex G ≤ cdsoIndex H) →\n    ∃ v : Fin n, ∀ w : Fin n, w ≠ v → G.Adj v w\n",
+    "state": "preparing",
+    "target_digest": "664b4b91bf0505d54f324c21af0ce864541dfeaeec6a57b1d2bc3a3f36a1e58a"
+  },
+  "target_id": "proposition"
+}

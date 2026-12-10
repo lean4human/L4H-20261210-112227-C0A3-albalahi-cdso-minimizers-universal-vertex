@@ -24,6 +24,30 @@
           "value": "该猜想考察固定顶点数和圈秩后，补减弱 Sombor 指数的极小图是否必有一个与其余所有顶点相邻的顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The target explicitly excludes ℓ = 0. Infeasible pairs of order and cyclomatic number admit no G satisfying the hypotheses. Edge denominators are positive for every actual edge. Ties are included and the universal vertex need not be adjacent to itself.",
+        "correspondence": {
+          "conclusion": "Every qualifying minimizer has some v adjacent to all distinct w. The target retains this positive assertion so the cited theorem supplies its negation.",
+          "correspondence": "The frozen Target statements and both decoded translations match the original CDSO branch. Labels Fin n are without loss under graph isomorphism, and decidable adjacency is available on finite vertex sets.",
+          "definitions": "cdsoIndex is the unscaled unordered-edge sum after equation (1) and cdsoCyclomaticNumber is the natural-number minimum over valid deletion subsets yielding acyclicity.",
+          "hypotheses": "Universal natural n and ℓ with 1 ≤ ℓ, connected simple G on Fin n, cyclomatic number ℓ, and weak minimality over all connected H in the same class.",
+          "reviewer": "site-review-axN-fKaRq_nhk-rGP6pZXegZpwUfSxQhtT6RkXhf9Uc",
+          "scope": "Only the CDSO-minimizing half of Conjecture 4.1 is registered. The other half, degree bounds in Conjecture 4.2, and extremal characterizations are separate questions.",
+          "source_statement": "Journal version of record, printed p. 115 (PDF p. 8), Section 4, Conjecture 4.1, text lines 534–535, selecting CDSO minimization. Definitions appear on printed p. 109 and p. 115."
+        },
+        "dependencies": "Frozen Target imports Mathlib SimpleGraph.Acyclic and Analysis.SpecialFunctions.Sqrt. The graph index and cyclomatic count are defined directly. The prior disproof uses the pinned TrureTuring declaration with definitionally matching claim.",
+        "domains": "All finite simple connected graphs of fixed order and fixed positive cyclomatic number. Real-valued index and natural deletion count. Fin n represents any finite vertex set of that cardinality.",
+        "evidence": {
+          "audit_sha256": "242c9900d72f141204f8c02754024a8db5bd2de4d47b5b91cb2c570d637bf283",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fce981a8134f28db166e4540d0080e8e9a639476afa365a035a9f9124fa70b5f"
+        },
+        "nonvacuity": "At order three and cyclomatic number one the triangle is a feasible graph. Finite graph classes admit a minimum whenever nonempty. Registered upstream result uses a nonempty class of order seven and cyclomatic number one.",
+        "preparer": "site-publication-d2547fc8db710cd1536aace9abf71dc79484b3ce",
+        "reviewer": "site-review-axN-fKaRq_nhk-rGP6pZXegZpwUfSxQhtT6RkXhf9Uc",
+        "source_sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680",
+        "target_digest": "664b4b91bf0505d54f324c21af0ce864541dfeaeec6a57b1d2bc3a3f36a1e58a"
+      },
       "source": {
         "authors": [
           "Abeer M. Albalahi",
@@ -38,7 +62,7 @@
         "revision": "d2547fc8db710cd1536aace9abf71dc79484b3ce",
         "sha256": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "664b4b91bf0505d54f324c21af0ce864541dfeaeec6a57b1d2bc3a3f36a1e58a"
     }
   }
