@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every summand is evaluated on an actual edge, whose endpoints have positive degree. An edgeless graph contributes the empty sum, so isolated vertices introduce no problematic denominator.",
+      "clause": "cdso-definition",
+      "conclusion": "The definition gives precisely the unscaled CDSO formula after equation (1), with the maximum of endpoint degrees in the denominator and no multiplicative constant.",
+      "definitions": "The edgeFinset contains unordered edges and Sym2.lift makes the summand symmetric. Both endpoint degrees are cast to real numbers before squaring, square root and division by their maximum.",
+      "dependencies": "Mathlib SimpleGraph supplies the edge finset, degrees and unordered-pair lift. Mathlib Real.sqrt and real max implement the displayed formula.",
+      "hypotheses": "The paper assumes finite simple graphs on printed p. 109. Decidable adjacency permits finite degrees and edgeFinset, and exists for each finite graph by classical choice.",
+      "nonvacuity": "The definition applies to the triangle as well as to every connected graph in the comparison class, and has no precondition asserting the conclusion.",
+      "quantifiers": "The index is defined for every natural order and every finite simple graph on Fin n. The finite sum ranges over its edges.",
+      "scope_and_credit": "Albalahi, Das, Ali, Barman and Hamza define this index in Section 1, printed p. 109, PDF p. 2, text lines 89–103. This definition is used in their CDSO branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero, one and two admit no connected simple graph of positive cyclomatic number. The implication on such classes is vacuous, as in the paper. The excluded tree case has cyclomatic number zero.",
+      "clause": "finite-connected-fixed-class",
+      "conclusion": "The extremal implication is asserted for any G in each permitted fixed-order, fixed-cyclomatic-number class, including all possible tied minimizers.",
+      "definitions": "Fin n fixes exactly n vertices and SimpleGraph gives undirected loopless adjacency. G.Connected represents connectedness in the paper.",
+      "dependencies": "Mathlib Fin n and SimpleGraph.Connected express the finite connected domain. DecidableRel supplies finite adjacency computations and imposes no mathematical restriction on finite graphs.",
+      "hypotheses": "The hypotheses require ℓ at least one, connected G, and its cyclomatic number equal to ℓ. These match Section 4 and Conjecture 4.1.",
+      "nonvacuity": "The triangle yields a nonempty class at n = 3 and ℓ = 1. Finite nonempty graph classes attain a real-valued minimum.",
+      "quantifiers": "Universal quantification over n and ℓ precedes the universal quantification over G. Every connected finite simple graph can be relabelled on Fin n without changing these properties.",
+      "scope_and_credit": "Section 1, printed p. 109, text lines 101–103 fixes the simple finite convention. Section 4, printed p. 115, lines 523–535 poses the conjecture for positive cyclomatic number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting all edges always yields an acyclic graph, so the set of counts is nonempty. For an already acyclic graph the empty subset yields zero.",
+      "clause": "cyclomatic-number",
+      "conclusion": "The defined value is the minimum count of edges whose deletion makes G acyclic, exactly the source definition and the frozen assumptions.",
+      "definitions": "The set of candidate k is specified by the existence of a finset s contained in G.edgeFinset with s.card = k and (G.deleteEdges s).IsAcyclic. Its natural-number infimum is its minimum.",
+      "dependencies": "The definition uses natural-number sInf, finite edge subsets, deleteEdges and IsAcyclic in Mathlib. No unproved relation between size, order and cyclomatic number is assumed.",
+      "hypotheses": "The edge subset restriction ensures actual edges are removed. Acyclicity is the required resulting property, and connectivity after deletion is not required by the definition.",
+      "nonvacuity": "Each finite graph has a deletion witness obtained by taking its edge finset. The positive cyclomatic hypothesis admits the triangle, whose minimum deletion count is one.",
+      "quantifiers": "For each graph on Fin n, the natural number k ranges over cardinalities of edge subsets whose deletion leaves an acyclic graph.",
+      "scope_and_credit": "This is the literal edge-deletion definition in Section 4, printed p. 115, text lines 525–526, attributed to the five paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes H = G, and equal index values of distinct minimizers obey the weak inequality. No uniqueness or special small-order restriction is present.",
+      "clause": "cdso-minimality",
+      "conclusion": "The implication assumes G achieves the minimum among all such H, with the correct inequality direction for CDSO minimization.",
+      "definitions": "Minimality means that the real-valued index of G is less than or equal to the index of every H in that class. The inequality is weak, covering ties.",
+      "dependencies": "The comparison uses the same real edge-sum definition and the same deletion-based cyclomatic number on both G and H. Finite labellings preserve these quantities.",
+      "hypotheses": "H must be connected and have precisely the same cyclomatic number ℓ. Fin n enforces the same vertex count for G and H.",
+      "nonvacuity": "In any nonempty class, finiteness of simple graphs on Fin n ensures attainment of the minimum. The connected triangle gives a concrete permitted class.",
+      "quantifiers": "For a fixed n, ℓ and candidate G, the comparison universally quantifies over every simple graph H on Fin n with the stated connectivity and cyclomatic number.",
+      "scope_and_credit": "Conjecture 4.1, printed p. 115, text lines 534–535 says minimizing CDSO, respectively maximizing HSO. Only the first, CDSO, extremum is registered here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit exclusion of w = v respects irreflexive adjacency and the phrase every other vertex. Empty comparison classes make the preceding implication vacuous.",
+      "clause": "universal-vertex",
+      "conclusion": "The frozen challenge asserts existence of a universal vertex in every CDSO minimizer. Negating this complete proposition refutes the conjecture branch.",
+      "definitions": "The phrase adjacent to every other vertex translates exactly to G.Adj v w under the distinctness condition w ≠ v. Undirected adjacency is provided by SimpleGraph.",
+      "dependencies": "The conclusion uses only vertex membership in Fin n and SimpleGraph.Adj. The proposition introduces no axiom imposing a universal vertex.",
+      "hypotheses": "The conclusion applies to each minimizing connected graph G of the fixed order and positive cyclomatic number, under the comparison hypothesis already checked.",
+      "nonvacuity": "The class n = 3, ℓ = 1 contains the triangle with universal vertices. The fixed upstream theorem supplies a nonempty refuting class at n = 7, ℓ = 1.",
+      "quantifiers": "There is a vertex v in G such that for every vertex w distinct from v the adjacency holds. The existential quantifier follows all hypotheses on G.",
+      "scope_and_credit": "The conclusion is from Albalahi et al., Conjecture 4.1, p. 115. TrureTuring result at the registered revision negates precisely the CDSO branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fce981a8134f28db166e4540d0080e8e9a639476afa365a035a9f9124fa70b5f",
+  "repository": "lean4human/L4H-20261210-112227-C0A3-albalahi-cdso-minimizers-universal-vertex",
+  "reviewer_operation": "site-review-axN-fKaRq_nhk-rGP6pZXegZpwUfSxQhtT6RkXhf9Uc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the complete positive CDSO-minimization assertion selected from Conjecture 4.1, with its definition, finite simple graph convention, fixed order, positive cyclomatic number, connected comparison class, and universal-vertex conclusion. Section 1 of the journal paper gives the unscaled ratio after (1) on printed p. 109 and Section 4 gives the deletion definition and conjecture on p. 115. Every term and quantifier is covered by the five anchored clauses. The parentheses in the paper introduce the distinct HSO-maximization assertion and the paper also poses four broader characterizations plus Conjecture 4.2. Those are independently inventoried. The paper presents Conjecture 4.1 after numerical tests and attributes the question to its five authors. The later fixed TrureTuring disproof is credited separately and leaves the target as the original positive proposition.",
+  "source_digest": "27da87023eac653a605c13d72dea248d76fd617da59a5209a0f0271381d4a680",
+  "target_id": "proposition"
+}
